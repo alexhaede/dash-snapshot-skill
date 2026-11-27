@@ -54,7 +54,7 @@ are never sent to me. At the end, Claude writes a short "method note" with
 no business data in it; you can choose to share it.
 
 ## Feedback
-5 short questions, about 3 minutes: **[feedback form, link coming]**
+5 short questions, about 3 minutes: **[Feedback form](https://tally.so/r/xVY9Pr)**
 
 ## What's in this repo
 - `dash-snapshot/`: the skill itself (the same content as the zip).
