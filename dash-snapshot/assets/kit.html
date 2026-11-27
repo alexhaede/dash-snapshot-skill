@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapshot Parts Kit</title>
+<!--
+  _dash Snapshot parts kit. See references/visual-language.md.
+  THIS IS A PARTS BOX, NOT A PAGE. Never copy its order or its sample words.
+  Claude composes each page from the storyline, picking only the parts the
+  meaning needs and reusing the tokens and CSS below.
+  Images: replace the IMG placeholders with photos extracted from the user's
+  files (downscaled to ~1600px, embedded as data URIs). No suitable photo ->
+  use the typographic surface, never an empty slot.
+  Sample text in this kit is neutral filler, not case content.
+  The page FRAME (sidebar, phone contents, fold-outs, light label dots) is in
+  shell.html. Blocks from this kit go inside the shell's chapters.
+  Labels: in running prose use the shell's light dot marks; keep full pills
+  for headline figures, table cells and comparison rows.
+-->
+<style>
+:root{
+  --ground:#f6f5f2; --raised:#ffffff; --ink:#111316; --soft:#555b63; --hair:#e3e1db;
+  --accent:#0a5cff;
+  --scrim:13,20,23;            /* overlay tint, deep neutral [tune] */
+  --known:#1f7a4d; --known-bg:#e4f3ea; --estimated:#2459a8; --estimated-bg:#e5eefa;
+  --assumed:#946000; --assumed-bg:#faefd9; --unknown:#b3261e; --unknown-bg:#fbe6e3;
+  --measure:68ch;
+  /* The one approved fade (owner OK, 23 Nov 2026): strong behind the text, eased falloff. */
+  --fade-side:linear-gradient(90deg,rgba(var(--scrim),.9) 0%,rgba(var(--scrim),.84) 36%,rgba(var(--scrim),.6) 52%,
+    rgba(var(--scrim),.3) 64%,rgba(var(--scrim),.08) 76%,rgba(var(--scrim),0) 86%);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#0c0d0f; --raised:#15171a; --ink:#f1f1ef; --soft:#a3a9b0; --hair:#272a2e; --accent:#7aa2ff;
+  --known:#73d3a3; --known-bg:#102619; --estimated:#8db6ff; --estimated-bg:#121f36;
+  --assumed:#f0bf62; --assumed-bg:#2b220e; --unknown:#ff8d84; --unknown-bg:#311512;}}
+:root[data-theme="dark"]{
+  --ground:#0c0d0f; --raised:#15171a; --ink:#f1f1ef; --soft:#a3a9b0; --hair:#272a2e; --accent:#7aa2ff;
+  --known:#73d3a3; --known-bg:#102619; --estimated:#8db6ff; --estimated-bg:#121f36;
+  --assumed:#f0bf62; --assumed-bg:#2b220e; --unknown:#ff8d84; --unknown-bg:#311512;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font:18px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+
+/* ---------- kit annotations (NOT part of any page) ---------- */
+.spec{max-width:1120px;margin:56px auto 12px;padding:0 16px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft)}
+.spec b{color:var(--ink)}
+.kit-title{max-width:1120px;margin:0 auto;padding:40px 16px 0}
+.kit-title h1{font-size:28px;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+.kit-title p{margin:0;color:var(--soft);font-size:15px;max-width:60ch}
+
+/* ---------- type ---------- */
+.label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.display{font-size:clamp(36px,6.4vw,76px);line-height:1.02;letter-spacing:-.03em;font-weight:500;margin:.25em 0 .3em}
+.headline{font-size:clamp(28px,4.2vw,48px);line-height:1.08;letter-spacing:-.022em;font-weight:500;margin:.25em 0 .4em}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:var(--measure)}
+.prose{max-width:var(--measure)}
+.prose p{margin:0 0 1em}
+
+/* ---------- 1. image + fade (text on image) ---------- */
+.stage{position:relative;overflow:hidden;color:#fff;min-height:min(88vh,760px);display:flex;align-items:center;background:#1b2226}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage[data-focus="right"]>img{object-position:70% 50%}
+.stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  /* eased fade: strong behind text, smooth falloff into the picture [tune] */
+  background:var(--fade-side)}
+.stage .copy{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto;padding:72px 24px}
+.stage .copy>*{max-width:min(600px,52%)}
+.stage .label{color:rgba(255,255,255,.82)}
+.stage .lead{color:rgba(255,255,255,.88)}
+@media (max-width:760px){
+  .stage{align-items:flex-end;min-height:86vh}
+  .stage>img{object-position:var(--focus-mobile,60% 30%)}
+  .stage::before{background:linear-gradient(0deg,
+    rgba(var(--scrim),.92) 0%, rgba(var(--scrim),.88) 38%, rgba(var(--scrim),.72) 50%,
+    rgba(var(--scrim),.46) 60%, rgba(var(--scrim),.2) 70%, rgba(var(--scrim),.05) 80%, rgba(var(--scrim),0) 88%)}
+  .stage .copy{padding:40px 20px 36px}
+  .stage .copy>*{max-width:100%}
+}
+
+/* ---------- 2. image fades into a reading column ---------- */
+.feature{position:relative;background:var(--ground)}
+.feature .pic{position:relative;height:min(62vh,560px);overflow:hidden}
+.feature .pic img{width:100%;height:100%;object-fit:cover}
+.feature .pic::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 45%,color-mix(in srgb,var(--ground) 55%,transparent) 75%,var(--ground) 100%)}
+.feature .col{position:relative;max-width:760px;margin:-140px auto 0;padding:0 24px 64px}
+.feature .label{color:var(--accent)}
+
+/* ---------- 3. typographic surface (no suitable image) ---------- */
+.tsurface{background:radial-gradient(120% 90% at 85% 10%,color-mix(in srgb,var(--accent) 22%,#101418) 0%,#0d1114 60%);
+  color:#fff;padding:clamp(72px,12vw,140px) 24px}
+.tsurface .in{max-width:1120px;margin:0 auto}
+.tsurface .lead{color:rgba(255,255,255,.8)}
+.tsurface .label{color:rgba(255,255,255,.7)}
+
+/* ---------- 4. figures with deliberate scale ---------- */
+.figures{max-width:1120px;margin:0 auto;padding:56px 24px;display:grid;gap:40px 56px;grid-template-columns:1.6fr 1fr 1fr;align-items:end}
+.fig .n{font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-weight:500;line-height:1}
+.fig.hero .n{font-size:clamp(56px,9vw,112px)}
+.fig .n{font-size:clamp(34px,4.6vw,52px)}
+.fig .what{margin-top:10px;color:var(--soft);font-size:16px;max-width:28ch}
+@media (max-width:760px){.figures{grid-template-columns:1fr 1fr}.fig.hero{grid-column:1/-1}}
+
+/* ---------- 5. collection row (genuinely parallel things) ---------- */
+.row{max-width:1120px;margin:0 auto;padding:40px 0 40px 24px}
+.row h3{font-size:22px;font-weight:600;margin:0 0 14px;letter-spacing:-.01em}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 8px 0;scrollbar-width:none}
+.tile{flex:0 0 clamp(220px,28vw,300px);aspect-ratio:4/5;position:relative;border-radius:14px;overflow:hidden;scroll-snap-align:start;color:#fff;background:#1b2226}
+.tile.wide{flex-basis:clamp(300px,44vw,480px);aspect-ratio:16/11}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(var(--scrim),.85) 0%,rgba(var(--scrim),.4) 32%,rgba(var(--scrim),0) 58%)}
+.tile span{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;font-weight:600;font-size:18px;line-height:1.25}
+
+/* ---------- 6. comparison with hairlines ---------- */
+.compare{max-width:1120px;margin:0 auto;padding:48px 24px}
+.compare table{width:100%;border-collapse:collapse;font-size:16px}
+.compare th,.compare td{text-align:left;vertical-align:top;padding:14px 12px;border-top:1px solid var(--hair)}
+.compare thead th{border-top:0;font-size:13px;color:var(--soft);font-weight:600;letter-spacing:.04em}
+.compare tbody th{font-weight:600;width:18%}
+.compare .pick{color:var(--accent)}
+.scroll{overflow-x:auto}
+
+/* ---------- 7. chart surface ---------- */
+.chart{max-width:1120px;margin:0 auto;padding:48px 24px}
+.chart svg{width:100%;height:auto;max-width:860px}
+.chart text{fill:var(--soft);font-size:13px;font-family:inherit}
+.chart .bar{fill:var(--ink);opacity:.82}.chart .up{fill:var(--accent)}.chart .down{fill:var(--unknown)}
+.chart .axis{stroke:var(--hair)}
+
+/* ---------- 8. integrity elements ---------- */
+.claim{cursor:pointer;text-decoration:underline dotted color-mix(in srgb,currentColor 45%,transparent);text-decoration-thickness:1px;text-underline-offset:.18em}
+/* Big headline figures: no underline (dots scale up); the pill marks them, and they stay tappable. */
+.fig .n .claim,.big .claim,.display .claim{text-decoration:none}
+.claim:hover,.claim:focus{outline:none;background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:4px}
+.pill{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;line-height:1.7;vertical-align:.18em;text-decoration:none}
+.pill.known{color:var(--known);background:var(--known-bg)}.pill.estimated{color:var(--estimated);background:var(--estimated-bg)}
+.pill.assumed{color:var(--assumed);background:var(--assumed-bg)}.pill.unknown{color:var(--unknown);background:var(--unknown-bg)}
+.stage .pill,.tsurface .pill{background:rgba(255,255,255,.16);color:#fff}
+.gapnote{max-width:var(--measure);border-left:2px solid var(--unknown);padding:4px 0 4px 16px;margin:20px 0}
+.gapnote .label{color:var(--unknown)}
+.gapnote p{margin:4px 0 0}
+.block{max-width:1120px;margin:0 auto;padding:40px 24px}
+
+/* ---------- 9. slide frame (presentation) ---------- */
+.slides{max-width:1120px;margin:0 auto;padding:24px 16px;display:grid;gap:20px}
+.slide{aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:hidden;border-radius:12px;background:var(--raised);border:1px solid var(--hair)}
+.slide .copy{position:absolute;inset:0;padding:6cqw;display:flex;flex-direction:column;justify-content:center}
+.slide .label{font-size:1.25cqw}
+.slide .t{font-size:4.4cqw;line-height:1.06;letter-spacing:-.025em;font-weight:500;margin:1.2cqw 0;max-width:62%}
+.slide p{font-size:1.75cqw;max-width:52%;margin:0}
+.slide.img{color:#fff;border:0}
+.slide.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide.img::before{content:"";position:absolute;inset:0;z-index:1;background:var(--fade-side)}
+.slide.img .copy{z-index:2}
+.slide .big{font-size:13cqw;font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+@media (max-width:640px){
+  .slide{aspect-ratio:auto;min-height:440px}
+  .slide .copy{position:relative;inset:auto;min-height:440px;padding:28px 22px;justify-content:flex-end}
+  .slide .label{font-size:11px}.slide .t{font-size:26px;max-width:100%}.slide p{font-size:15px;max-width:100%}
+  /* Phone hierarchy wins over any deck-level cqw sizes: title > body; tables fit the width. */
+  .slides .slide .t,.slides .slide.img .t{font-size:24px!important;line-height:1.15;max-width:100%!important}
+  .slides .slide p,.slides .slide li,.slides .slide td,.slides .slide th{font-size:15px!important}
+  .slides .slide table{width:100%;table-layout:fixed}
+  .slides .slide td,.slides .slide th{overflow-wrap:anywhere;padding:8px 6px}
+  .slide .big{font-size:72px}
+  .slide.img::before{background:linear-gradient(0deg,rgba(var(--scrim),.92) 0%,rgba(var(--scrim),.8) 45%,rgba(var(--scrim),.35) 68%,rgba(var(--scrim),0) 85%)}
+}
+@media print{
+  .spec,.kit-title{display:none}
+  /* Decks: one slide per landscape page (16:9). */
+  @page{size:13.333in 7.5in;margin:0}
+  .slides{display:block;padding:0;max-width:none}
+  .slide{width:13.333in;height:7.5in;aspect-ratio:auto;border-radius:0;border:0;break-after:page;page-break-after:always}
+}
+
+/* ---------- ask sheet ---------- */
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;transform:translateY(110%);transition:transform .25s ease;
+  background:var(--raised);color:var(--ink);border-top:1px solid var(--hair);border-radius:18px 18px 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.14);
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+#sheet.open{transform:none}
+#sheet .in{max-width:760px;margin:0 auto}
+#sheet .meta{font-size:14px;color:var(--soft);margin:6px 0 12px}
+#sheet textarea{width:100%;min-height:64px;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--hair);background:var(--ground);color:var(--ink)}
+#sheet .acts{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+#sheet button{font:inherit;font-size:15px;padding:10px 16px;border-radius:999px;border:1px solid var(--hair);background:var(--raised);color:var(--ink);cursor:pointer}
+#sheet button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#answer{margin-top:12px;font-size:15px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+
+<header class="kit-title">
+  <h1>Snapshot parts kit</h1>
+  <p>Building blocks and visual rules. Not a page and not an order. Each page is composed from its own storyline. Sample text is filler.</p>
+</header>
+
+<!-- ===== 1 ===== -->
+<div class="spec"><b>1 · Text on image, with fade.</b> For the opening or a key conclusion. Text sits opposite the subject; the fade is strongest behind the text. Phone: the fade runs from the bottom.</div>
+<section class="stage" data-focus="right">
+  <img src="IMG_1" alt="">
+  <div class="copy">
+    <div class="label">Label · short context</div>
+    <h2 class="display">One idea, said as a conclusion.</h2>
+    <p class="lead">A real sentence or two that carries the reasoning, with a <span class="claim" data-label="estimated" data-source="(source)" data-why="(calculation)">labelled claim<span class="pill estimated">estimated</span></span> where it matters.</p>
+  </div>
+</section>
+
+<!-- ===== 2 ===== -->
+<div class="spec"><b>2 · Image fades into a reading column.</b> For substantial reasoning: a small label, a large light headline, a real paragraph.</div>
+<section class="feature">
+  <div class="pic"><img src="IMG_2" alt=""></div>
+  <div class="col">
+    <div class="label">Label</div>
+    <h2 class="headline">A conclusion that needs explaining.</h2>
+    <div class="prose">
+      <p class="lead">One calm column of real explanation. Long enough to carry an argument, never a wall of text.</p>
+      <div class="gapnote"><div class="label">Not yet known</div>
+        <p>What's missing, in business language, and the one question that would settle it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3 ===== -->
+<div class="spec"><b>3 · Typographic surface.</b> When no suitable photo exists. Never an empty image slot.</div>
+<section class="tsurface"><div class="in">
+  <div class="label">Label</div>
+  <h2 class="display" style="max-width:16ch">A strong statement on a calm ground.</h2>
+  <p class="lead">Supporting line.</p>
+</div></section>
+
+<!-- ===== 4 ===== -->
+<div class="spec"><b>4 · Figures with deliberate scale.</b> One dominant number, the rest smaller. Numbers come from code.</div>
+<section class="figures">
+  <div class="fig hero"><div class="n"><span class="claim" data-label="known" data-source="(source)">00%</span><span class="pill known">known</span></div><div class="what">What the dominant number means, in plain words</div></div>
+  <div class="fig"><div class="n"><span class="claim" data-label="estimated" data-source="(source)">€0.0m</span></div><div class="what">Supporting figure <span class="pill estimated">estimated</span></div></div>
+  <div class="fig"><div class="n"><span class="claim" data-label="assumed" data-source="(basis)">0</span></div><div class="what">Supporting figure <span class="pill assumed">assumed</span></div></div>
+</section>
+
+<!-- ===== 5 ===== -->
+<div class="spec"><b>5 · Collection row.</b> Only for genuinely parallel things (customers, products, uses). The row heading is the only explanation; titles sit inside the images; scale can differ.</div>
+<section class="row">
+  <h3>Row heading, said as a conclusion</h3>
+  <div class="rail">
+    <div class="tile wide"><img src="IMG_3" alt=""><span>Item that matters most</span></div>
+    <div class="tile"><img src="IMG_4" alt=""><span>Item</span></div>
+    <div class="tile"><img src="IMG_2" alt=""><span>Item</span></div>
+    <div class="tile"><img src="IMG_1" alt=""><span>Item</span></div>
+  </div>
+</section>
+
+<!-- ===== 6 ===== -->
+<div class="spec"><b>6 · Comparison.</b> Hairlines, no boxes. E.g. options against what must be true, if the case has choices.</div>
+<section class="compare"><div class="scroll"><table>
+  <thead><tr><th></th><th>Option A</th><th class="pick">Option B</th></tr></thead>
+  <tbody>
+    <tr><th>Row</th><td>Condition <span class="pill known">known</span></td><td>Condition <span class="pill estimated">estimated</span></td></tr>
+    <tr><th>Row</th><td>Condition <span class="pill assumed">assumed</span></td><td>Condition <span class="pill unknown">unknown</span></td></tr>
+  </tbody></table></div></section>
+
+<!-- ===== 7 ===== -->
+<div class="spec"><b>7 · Chart surface.</b> Drawn in SVG from code-calculated numbers. Opens with what it shows; one accent; no overlay.</div>
+<section class="chart">
+  <h3 class="headline" style="font-size:28px">What the bridge shows, as a conclusion</h3>
+  <svg viewBox="0 0 860 300" role="img" aria-label="Example bridge chart">
+    <line class="axis" x1="40" y1="260" x2="840" y2="260"/>
+    <rect class="bar" x="60"  y="120" width="110" height="140" rx="3"/>
+    <rect class="up"  x="220" y="80"  width="110" height="40"  rx="3"/>
+    <rect class="down" x="380" y="80" width="110" height="25" rx="3"/>
+    <rect class="up"  x="540" y="65"  width="110" height="40"  rx="3"/>
+    <rect class="bar" x="700" y="65"  width="110" height="195" rx="3"/>
+    <text x="115" y="285" text-anchor="middle">Start</text><text x="275" y="285" text-anchor="middle">Driver</text>
+    <text x="435" y="285" text-anchor="middle">Driver</text><text x="595" y="285" text-anchor="middle">Driver</text>
+    <text x="755" y="285" text-anchor="middle">End</text>
+  </svg>
+</section>
+
+<!-- ===== 8 ===== -->
+<div class="spec"><b>8 · Integrity elements.</b> Every claim is labelled: full pills on figures and table cells, light dots in prose (see shell.html); a gap note where something is missing; tap a claim to copy a question about it.</div>
+<section class="block prose">
+  <p>Business prose with a <span class="claim" data-label="known" data-source="(source)" data-why="(stated)">claim stated in the evidence<span class="pill known">known</span></span>, one <span class="claim" data-label="assumed" data-source="(basis)">taken as a working basis<span class="pill assumed">assumed</span></span>, and one <span class="claim" data-label="unknown">still missing<span class="pill unknown">unknown</span></span>. Never "your files" or "slide 4" in the prose.</p>
+</section>
+
+<!-- ===== 9 ===== -->
+<div class="spec"><b>9 · Slide frames.</b> Same language at 16:9 for the presentation; the title is the message. On a phone the slide stacks and the fade runs from the bottom.</div>
+<section class="slides">
+  <div class="slide img"><img src="IMG_1" alt=""><div class="copy">
+    <div class="label">Label</div><div class="t">The message of this slide.</div><p>One supporting line.</p></div></div>
+  <div class="slide"><div class="copy">
+    <div class="label" style="color:var(--accent)">Label</div><div class="big">00%</div><div class="t" style="font-size:3.2cqw">What that number means for this audience.</div></div></div>
+</section>
+
+<div style="height:80px"></div>
+
+<div id="sheet" role="dialog" aria-labelledby="sheet-claim">
+  <div class="in">
+    <div id="sheet-claim" style="font-weight:600"></div>
+    <div class="meta" id="sheet-meta"></div>
+    <textarea id="sheet-q" aria-label="Your question"></textarea>
+    <div class="acts"><button class="primary" id="ask">Ask Claude</button><button id="close">Close</button></div>
+    <div id="answer"></div>
+  </div>
+</div>
+<script>
+(function(){
+  // Placeholder images: a soft tonal field. Claude replaces IMG_n with the user's own photos.
+  var ph='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 10"><defs><radialGradient id="g" cx="75%" cy="40%" r="80%"><stop offset="0" stop-color="#c9b89a"/><stop offset=".5" stop-color="#6f6a5e"/><stop offset="1" stop-color="#2a2d2e"/></radialGradient></defs><rect width="16" height="10" fill="url(#g)"/></svg>');
+  document.querySelectorAll('img').forEach(function(i){ if(/^IMG_/.test(i.getAttribute('src'))) i.src=ph; });
+
+  var sheet=document.getElementById('sheet'),q=document.getElementById('sheet-q'),ans=document.getElementById('answer'),btn=document.getElementById('ask'),cur=null;
+  // claude.ai pages can't call Claude (verified 23 Nov 2026): the question is copied for the chat beside the page.
+  var canAsk=!!(window.claude&&typeof window.claude.complete==='function');
+  btn.textContent=canAsk?'Ask Claude':'Copy question';
+  function text(el){var c=el.cloneNode(true);c.querySelectorAll('.pill').forEach(function(p){p.remove()});return c.textContent.trim();}
+  function open(el){cur=el;ans.textContent='';
+    document.getElementById('sheet-claim').textContent=text(el);
+    document.getElementById('sheet-meta').textContent=(el.dataset.label||'')+(el.dataset.source?' · '+el.dataset.source:'')+(el.dataset.why?' · '+el.dataset.why:'');
+    q.value='Why does this say "'+text(el)+'"? Show me the evidence and reasoning.';sheet.classList.add('open');}
+  document.querySelectorAll('.claim').forEach(function(el){el.tabIndex=0;el.onclick=function(){open(el)};
+    el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el)}}});
+  document.getElementById('close').onclick=function(){sheet.classList.remove('open')};
+  btn.onclick=async function(){var p='About this claim: "'+(cur?text(cur):'')+'" ('+(cur&&cur.dataset.label)+'). '+q.value;
+    if(canAsk){ans.textContent='Asking…';try{ans.textContent=await window.claude.complete(p)}catch(e){ans.textContent='Could not reach Claude from this page.'}}
+    else{try{await navigator.clipboard.writeText(p);ans.textContent='Copied. Paste it into the chat next to this page.'}catch(e){ans.textContent=p}}};
+})();
+</script>
+</body>
+</html>

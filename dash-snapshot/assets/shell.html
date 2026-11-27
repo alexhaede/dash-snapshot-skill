@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapshot Page Shell</title>
+<!--
+  _dash Snapshot page shell (method §H, decided 23 Nov 2026: scroll with sidebar).
+  The FRAME every "your world" page sits in. Blocks inside chapters come from kit.html.
+  HOW CLAUDE USES IT:
+  - Copy the <style> and <script> below into the page, with the kit's tokens and the parts it uses.
+  - Each chapter is <section class="chapter" data-group="..." data-nav="short label">.
+      data-group: why | found | choices | open   (the four fixed roles, in this order)
+      data-nav:   2-5 words from that chapter's conclusion, e.g. "Pilot, not business"
+    The sidebar (Mac/iPad) and the Contents sheet (iPhone) are BUILT FROM THESE by the
+    script, so the menu always mirrors this case's storyline. Never hand-write the menu.
+  - Optional data-badge on a chapter, e.g. data-badge="6 open", shows a small count.
+  - Each chapter opens short: headline, 2-3 lines, at most one key visual. Everything
+    else (calculations, tables, gap notes, sources) goes inside
+    <details class="more"><summary>Show reasoning and evidence</summary> ... </details>
+  - The "Present or save" button (sidebar footer; "Share" in the phone bar) opens a
+    small menu: (1) "Make a presentation…" copies a request for the chat, because a
+    page can't talk to Claude, and Claude then runs the presentation interview
+    (SKILL.md step 6); (2) "Save this page as PDF" prints with every chapter unfolded.
+    Where printing is blocked, it tells the user to ask for a PDF in chat.
+  Sample text here is filler, not case content.
+-->
+<style>
+:root{
+  --ground:#f6f5f2; --raised:#ffffff; --ink:#111316; --soft:#555b63; --hair:#e3e1db; --accent:#0a5cff;
+  --known:#1f7a4d; --estimated:#2459a8; --assumed:#946000; --unknown:#b3261e;
+  --nav-w:252px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#0c0d0f; --raised:#15171a; --ink:#f1f1ef; --soft:#a3a9b0; --hair:#272a2e; --accent:#7aa2ff;
+  --known:#73d3a3; --estimated:#8db6ff; --assumed:#f0bf62; --unknown:#ff8d84;}}
+:root[data-theme="dark"]{
+  --ground:#0c0d0f; --raised:#15171a; --ink:#f1f1ef; --soft:#a3a9b0; --hair:#272a2e; --accent:#7aa2ff;
+  --known:#73d3a3; --estimated:#8db6ff; --assumed:#f0bf62; --unknown:#ff8d84;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font:18px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* ---------- frame ---------- */
+.frame{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);min-height:100vh}
+.nav{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--hair);padding:28px 18px 28px 22px;background:var(--ground)}
+.nav .brand{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 22px}
+.nav .grp{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:22px 0 6px}
+.nav ol{list-style:none;margin:0;padding:0}
+.nav a{display:flex;gap:10px;align-items:baseline;padding:6px 10px;margin:0 -10px;border-radius:8px;color:var(--soft);text-decoration:none;font-size:15px;line-height:1.35}
+.nav a .n{font-variant-numeric:tabular-nums;font-size:12px;min-width:14px;opacity:.7}
+.nav a .b{margin-left:auto;font-size:11px;font-weight:700;color:var(--unknown);white-space:nowrap}
+.nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.nav a.on{color:var(--ink);background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:600}
+.nav .progress{height:2px;background:var(--hair);border-radius:2px;margin:24px 0 0;overflow:hidden}
+.nav .progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+main{min-width:0}
+
+/* ---------- phone: top bar + contents sheet ---------- */
+.bar{display:none}
+@media (max-width:860px){
+  .frame{display:block}
+  .nav{display:none}
+  .bar{display:flex;position:sticky;top:0;z-index:15;align-items:center;gap:10px;padding:10px 16px;
+    background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
+  .bar .where{flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .where b{font-weight:600}
+  .bar button{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--hair);background:var(--raised);color:var(--ink)}
+  .bar .pdf-bar{padding:7px 11px}
+}
+#toc{position:fixed;inset:auto 0 0 0;z-index:30;max-height:80vh;overflow-y:auto;transform:translateY(105%);transition:transform .25s ease;
+  background:var(--raised);border-radius:18px 18px 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.18);padding:8px 22px calc(22px + env(safe-area-inset-bottom))}
+#toc.open{transform:none}
+#toc .grip{width:40px;height:4px;border-radius:2px;background:var(--hair);margin:6px auto 8px}
+#toc .nav{display:block;position:static;height:auto;border:0;padding:0;background:none}
+#scrim{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s}
+#scrim.on{opacity:1;pointer-events:auto}
+
+/* ---------- chapters and fold-outs ---------- */
+.chapter{scroll-margin-top:64px;padding:64px clamp(20px,5vw,72px);border-bottom:1px solid var(--hair)}
+.chapter .label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.chapter h2{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.022em;font-weight:500;margin:.3em 0 .4em;max-width:22ch}
+.chapter .lead{font-size:clamp(18px,2vw,20px);max-width:62ch;margin:0}
+details.more{margin-top:22px;max-width:68ch}
+details.more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--accent);padding:8px 0}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+details.more[open]>summary::before{transform:rotate(45deg)}
+details.more[open]>summary .closed{display:none}
+details.more:not([open])>summary .opened{display:none}
+details.more .body{padding-top:8px}
+
+/* ---------- light label marks in prose (full pill stays on figures and table cells) ---------- */
+.claim[data-label]{cursor:pointer;text-decoration:underline dotted color-mix(in srgb,currentColor 40%,transparent);text-decoration-thickness:1px;text-underline-offset:.18em}
+.claim[data-label]::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:4px;vertical-align:.3em}
+.claim[data-label="known"]::after{background:var(--known)}.claim[data-label="estimated"]::after{background:var(--estimated)}
+.claim[data-label="assumed"]::after{background:var(--assumed)}.claim[data-label="unknown"]::after{background:var(--unknown)}
+.claim.has-pill::after{display:none}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft)}
+.key span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:.1em}
+.key .k::before{background:var(--known)}.key .e::before{background:var(--estimated)}.key .a::before{background:var(--assumed)}.key .u::before{background:var(--unknown)}
+
+/* ---------- PDF button (sidebar footer and phone bar) ---------- */
+.pdf{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font:inherit;font-size:14px;font-weight:600;
+  padding:8px 14px;border-radius:999px;border:1px solid var(--hair);background:var(--raised);color:var(--ink);cursor:pointer}
+.pdf:hover{border-color:var(--accent);color:var(--accent)}
+.pdf::before{content:"";width:10px;height:12px;border:1.5px solid currentColor;border-radius:2px}
+#pdf-hint{display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;max-width:min(520px,calc(100% - 32px));
+  background:var(--ink);color:var(--ground);padding:12px 16px;border-radius:12px;font-size:14px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#pdf-hint.on{display:block}
+#out{position:fixed;z-index:35;display:none;background:var(--raised);border:1px solid var(--hair);border-radius:14px;
+  box-shadow:0 12px 32px rgba(0,0,0,.18);padding:8px;width:min(320px,calc(100% - 32px))}
+#out.on{display:block}
+#out button{display:block;width:100%;text-align:left;font:inherit;font-size:15px;padding:12px 14px;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+#out button:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+#out button small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+@media (min-width:861px){#out{left:22px;bottom:84px}}
+@media (max-width:860px){#out{left:50%;top:58px;transform:translateX(-50%)}}
+
+@media print{
+  .nav,.bar,#toc,#scrim,.pdf,#pdf-hint,#out{display:none!important}
+  .frame{display:block}
+  details.more>summary{display:none}
+  .chapter{break-inside:avoid-page}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="where" id="where"></div><button class="pdf-bar" id="pdf-bar" aria-haspopup="true">Share</button><button id="open-toc" aria-controls="toc">Contents</button></div>
+<div id="pdf-hint" role="status"></div>
+<div id="out" role="menu">
+  <button type="button" data-act="present" role="menuitem">Make a presentation…<small>For a bank, partners, investors or the team: Claude asks who it's for and what you want from them</small></button>
+  <button type="button" data-act="print" role="menuitem">Save this page as PDF<small>The whole page, every chapter unfolded</small></button>
+</div>
+<div class="frame">
+  <nav class="nav" id="nav" aria-label="Storyline"></nav>
+  <main>
+    <!-- Chapters. In a real page, the "why" chapter is usually a kit block 1 (text on image). -->
+    <section class="chapter" data-group="why" data-nav="Why we exist">
+      <div class="label">Why we exist</div>
+      <h2>The purpose, broad and in the owner's own words.</h2>
+      <p class="lead">One or two sentences on what the business is trying to build.</p>
+    </section>
+    <section class="chapter" data-group="found" data-nav="First finding">
+      <div class="label">What we found</div>
+      <h2>The most important conclusion comes first among the findings.</h2>
+      <p class="lead">Short opening with a <span class="claim" data-label="estimated" data-source="(source)" data-why="(calculation)">labelled claim</span> and one key visual.</p>
+      <details class="more"><summary><span class="closed">Show reasoning and evidence</span><span class="opened">Hide reasoning and evidence</span></summary>
+        <div class="body"><p>Calculations, tables, gap notes and sources live here.</p></div></details>
+    </section>
+    <section class="chapter" data-group="found" data-nav="Second finding">
+      <div class="label">What we found</div>
+      <h2>Another conclusion.</h2>
+      <p class="lead">Opening lines.</p>
+      <details class="more"><summary><span class="closed">Show reasoning and evidence</span><span class="opened">Hide reasoning and evidence</span></summary>
+        <div class="body"><p>Depth.</p></div></details>
+    </section>
+    <section class="chapter" data-group="choices" data-nav="Process or sell?">
+      <div class="label">Your choices</div>
+      <h2>A decisive choice, as a question.</h2>
+      <p class="lead">Options with the status quo; what must be true goes in the fold-out.</p>
+    </section>
+    <section class="chapter" data-group="open" data-nav="Riskiest first" data-badge="6 open">
+      <div class="label">Open questions</div>
+      <h2>What the evidence can't answer yet.</h2>
+      <div class="key"><span class="k">known</span><span class="e">estimated</span><span class="a">assumed</span><span class="u">unknown</span></div>
+    </section>
+  </main>
+</div>
+<div id="scrim"></div>
+<div id="toc" role="dialog" aria-label="Contents"><div class="grip"></div><div id="toc-body"></div></div>
+
+<script>
+(function(){
+  var GROUPS={why:'Why we exist',found:'What we found',choices:'Your choices',open:'Open questions'};
+  var secs=[].slice.call(document.querySelectorAll('section.chapter[data-nav]'));
+  secs.forEach(function(s,i){ if(!s.id) s.id='c'+(i+1); });
+  function build(){
+    var h='<p class="brand">'+(document.title||'')+'</p>', last=null, n=0;
+    secs.forEach(function(s){
+      var g=s.dataset.group||'found';
+      if(g!==last){ if(last) h+='</ol>'; h+='<p class="grp">'+(GROUPS[g]||g)+'</p><ol>'; last=g; }
+      n++;
+      h+='<li><a href="#'+s.id+'" data-id="'+s.id+'"><span class="n">'+n+'</span><span>'+s.dataset.nav+'</span>'+
+         (s.dataset.badge?'<span class="b">'+s.dataset.badge+'</span>':'')+'</a></li>';
+    });
+    return h+'</ol><div class="progress"><i></i></div><button class="pdf" type="button" aria-haspopup="true">Present or save</button>';
+  }
+  document.getElementById('nav').innerHTML=build();
+  document.getElementById('toc-body').innerHTML='<nav class="nav" aria-label="Storyline">'+build()+'</nav>';
+
+  var toc=document.getElementById('toc'), scrim=document.getElementById('scrim');
+  function close(){toc.classList.remove('open');scrim.classList.remove('on');}
+  document.getElementById('open-toc').onclick=function(){toc.classList.add('open');scrim.classList.add('on');};
+  scrim.onclick=close;
+  toc.addEventListener('click',function(e){ if(e.target.closest('a')) close(); });
+
+  var where=document.getElementById('where');
+  function mark(id){
+    document.querySelectorAll('.nav a').forEach(function(a){a.classList.toggle('on',a.dataset.id===id);});
+    var i=secs.findIndex(function(s){return s.id===id;});
+    if(i>=0) where.innerHTML=(i+1)+' of '+secs.length+' · <b>'+secs[i].dataset.nav+'</b>';
+    document.querySelectorAll('.progress i').forEach(function(p){p.style.width=((i+1)/secs.length*100)+'%';});
+  }
+  function onScroll(){
+    var y=window.innerHeight*0.35, cur=secs[0].id;
+    secs.forEach(function(s){ if(s.getBoundingClientRect().top<=y) cur=s.id; });
+    mark(cur);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // Print/PDF: unfold everything, then restore.
+  var was=[];
+  function unfold(){ was=[].map.call(document.querySelectorAll('details.more'),function(d){var o=d.open;d.open=true;return o;}); }
+  function refold(){ document.querySelectorAll('details.more').forEach(function(d,i){ if(i<was.length) d.open=was[i]; }); }
+  window.addEventListener('beforeprint',unfold);
+  window.addEventListener('afterprint',refold);
+
+  // "Save as PDF": opens the print dialog (choose "Save as PDF"). Inside some
+  // embedded viewers printing is blocked; then the dialog never appears and
+  // print() returns at once, so we show how to get the PDF another way.
+  var hint=document.getElementById('pdf-hint');
+  function savePdf(){
+    close(); unfold();
+    var t=Date.now(), blocked=false;
+    try{ window.print(); }catch(e){ blocked=true; }
+    if(blocked || Date.now()-t<250){
+      hint.textContent='Printing is blocked in this view. Ask Claude in the chat for "a PDF of this page", or download the page and open it in Safari or Chrome, then choose File → Print → Save as PDF.';
+      hint.classList.add('on'); setTimeout(function(){hint.classList.remove('on');},9000);
+    }
+    refold();
+  }
+  // "Present or save" menu. A page can't talk to Claude (verified in claude.ai), so
+  // "Make a presentation" copies a request for the chat; Claude then runs the
+  // presentation interview (audience, what you want from them, setting).
+  var out=document.getElementById('out');
+  function toggleOut(e){ e.stopPropagation(); close(); out.classList.toggle('on'); }
+  document.querySelectorAll('.pdf,#pdf-bar').forEach(function(b){ b.addEventListener('click',toggleOut); });
+  document.addEventListener('click',function(e){ if(!e.target.closest('#out')) out.classList.remove('on'); });
+  function say(t){ hint.textContent=t; hint.classList.add('on'); setTimeout(function(){hint.classList.remove('on');},9000); }
+  out.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return; out.classList.remove('on');
+    if(b.dataset.act==='print'){ savePdf(); return; }
+    var req='I would like to make a presentation from this Snapshot ('+(document.title||'')+'). Please ask me who it is for, what I want from them and the setting, then suggest what to show.';
+    var done=function(){ say('Copied. Paste it into the chat next to this page, and Claude will ask who the presentation is for.'); };
+    try{ navigator.clipboard.writeText(req).then(done,function(){ say(req); }); }catch(err){ say(req); }
+  });
+})();
+</script>
+</body>
+</html>
