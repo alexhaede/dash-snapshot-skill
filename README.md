@@ -13,6 +13,10 @@ won't invent numbers. On request, it turns the page into a short
 presentation for a specific audience (investors, a bank, partners, your
 team), with a PDF.
 
+**See a finished example first (no install needed):**
+https://alexhaede.github.io/dash-snapshot-skill/demo/lindqvar.html
+(Lindqvar is a made-up company, and its images are AI generated.)
+
 This is a **proof of concept**, and I'm looking for a few founders and
 owner-led businesses to try it and tell me honestly what works and what
 doesn't.
