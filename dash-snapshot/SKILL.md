@@ -207,13 +207,20 @@ Read `references/visual-language.md`, `assets/shell.html` and
   dominant figure, a comparison, a bridge, a whale curve, a timeline, prose.
   Never let the source format or a habit decide. Cards are a component, not
   the page's grammar.
-- **Imagery:** use photos from the user's files on significant surfaces,
-  with text on the image using the approved fade. With no suitable photo,
-  use the typographic surface. Never use stock images or an empty frame.
-  Embed images as data so the page is self-contained. **AI-generated images
-  in the user's files:** ask once before using them. If the user agrees,
-  put a small "Illustration" tag on each such image itself, not only in a
-  footer.
+- **Imagery:** real beats polished. Use images in this order:
+  1. **Photos from the user's files** on significant surfaces, with text on
+     the image using the approved fade.
+  2. **Real screenshots or scans of the business** from their files: their
+     product, app, website, shop, price list or order sheet. Show them as
+     they are, in a plain frame, without the fade. They read as more honest
+     than any illustration.
+  3. **The typographic surface:** a strong headline on a flat ground.
+  Never use stock images or an empty frame. Embed images as data so the
+  page is self-contained. **AI-generated images in the user's files:** they
+  come last. Ask once before using them, and in the same question ask
+  whether they have a real screenshot instead. If the user still wants the
+  AI images, put a small "Illustration" tag on each such image itself, not
+  only in a footer.
 - **One voice:** write the page in the owner's voice ("we", "our"),
   consistently from "Why we exist" to the open questions. Never mix it with
   "the venture" or "the company".

@@ -11,7 +11,8 @@
   meaning needs and reusing the tokens and CSS below.
   Images: replace the IMG placeholders with photos extracted from the user's
   files (downscaled to ~1600px, embedded as data URIs). No suitable photo ->
-  use the typographic surface, never an empty slot.
+  a real screenshot or scan of the business from their files, else the
+  typographic surface (flat ground, no gradient), never an empty slot.
   Sample text in this kit is neutral filler, not case content.
   The page FRAME (sidebar, phone contents, fold-outs, light label dots) is in
   shell.html. Blocks from this kit go inside the shell's chapters.
@@ -91,11 +92,18 @@ img{display:block;max-width:100%}
 .feature .label{color:var(--accent)}
 
 /* ---------- 3. typographic surface (no suitable image) ---------- */
-.tsurface{background:radial-gradient(120% 90% at 85% 10%,color-mix(in srgb,var(--accent) 22%,#101418) 0%,#0d1114 60%);
+.tsurface{background:color-mix(in srgb,var(--accent) 12%,#0f1316); /* flat on purpose: soft gradients read as AI-made */
   color:#fff;padding:clamp(72px,12vw,140px) 24px}
 .tsurface .in{max-width:1120px;margin:0 auto}
 .tsurface .lead{color:rgba(255,255,255,.8)}
 .tsurface .label{color:rgba(255,255,255,.7)}
+
+/* ---------- 3b. real screenshot or scan of the business, shown as it is ---------- */
+.shot{max-width:1120px;margin:0 auto;padding:56px 24px;display:grid;gap:24px 56px;grid-template-columns:1fr 1.4fr;align-items:center}
+.shot figure{margin:0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--hair);border-radius:6px;background:var(--raised)}
+.shot figcaption{margin-top:10px;color:var(--soft);font-size:14px}
+@media (max-width:760px){.shot{grid-template-columns:1fr}}
 
 /* ---------- 4. figures with deliberate scale ---------- */
 .figures{max-width:1120px;margin:0 auto;padding:56px 24px;display:grid;gap:40px 56px;grid-template-columns:1.6fr 1fr 1fr;align-items:end}
@@ -229,9 +237,16 @@ img{display:block;max-width:100%}
 <div class="spec"><b>3 · Typographic surface.</b> When no suitable photo exists. Never an empty image slot.</div>
 <section class="tsurface"><div class="in">
   <div class="label">Label</div>
-  <h2 class="display" style="max-width:16ch">A strong statement on a calm ground.</h2>
+  <h2 class="display" style="max-width:16ch">A strong statement on a flat ground.</h2>
   <p class="lead">Supporting line.</p>
 </div></section>
+
+<!-- ===== 3b ===== -->
+<div class="spec"><b>3b · Real screenshot or scan.</b> Their product, website, shop, price list or order sheet, from their files. Shown as it is: no fade, no filter, no crop that hides what it is. Ranks above the typographic surface and above any AI illustration.</div>
+<section class="shot">
+  <div><div class="label">Label</div><h2 class="display" style="max-width:14ch">A strong statement next to the real thing.</h2></div>
+  <figure><img src="IMG_5" alt="(what the screenshot shows)"><figcaption>What this is, in their words (source file)</figcaption></figure>
+</section>
 
 <!-- ===== 4 ===== -->
 <div class="spec"><b>4 · Figures with deliberate scale.</b> One dominant number, the rest smaller. Numbers come from code.</div>

@@ -75,12 +75,18 @@ Three forms, chosen by meaning:
 2. **Never present an invented or stock image as theirs.** The skill
    cannot generate images, and claude.ai pages may block outside image
    links.
-3. **No suitable image?** Use a typographic surface instead: a large
-   headline on a calm, tonal ground. Never leave an empty image slot.
-4. Diagrams and charts are drawn in code (SVG). They are never images with
+3. **No suitable photo?** Look for a real screenshot or scan of the
+   business in their files (product, app, website, shop, price list, order
+   sheet). Show it as it is, in a plain frame. Real and imperfect reads as
+   more honest than polished and invented.
+4. **Still nothing?** Use a typographic surface: a large headline on a
+   flat, solid ground. No gradients: soft gradients are one of the most
+   common tells of an AI-made page. Never leave an empty image slot.
+5. Diagrams and charts are drawn in code (SVG). They are never images with
    text baked in.
-5. **AI-generated images in the user's files:** ask once before using them.
-   If used, each carries a small "Illustration" tag on the image itself.
+6. **AI-generated images in the user's files:** they come last. Ask once
+   before using them, and offer a real screenshot as the alternative. If
+   used, each carries a small "Illustration" tag on the image itself.
 
 ## 2a. The page frame
 - **Scroll with a storyline sidebar** (`assets/shell.html`). On Mac and
