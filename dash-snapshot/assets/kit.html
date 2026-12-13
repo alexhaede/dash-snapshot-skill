@@ -22,7 +22,7 @@
 <style>
 :root{
   --ground:#f6f5f2; --raised:#ffffff; --ink:#111316; --soft:#555b63; --hair:#e3e1db;
-  --accent:#0a5cff;
+  --accent:#0a5cff;            /* default; use their brand colour when the files show one (visual-language §2b), with a lighter variant in the dark block */
   --scrim:13,20,23;            /* overlay tint, deep neutral [tune] */
   --known:#1f7a4d; --known-bg:#e4f3ea; --estimated:#2459a8; --estimated-bg:#e5eefa;
   --assumed:#946000; --assumed-bg:#faefd9; --unknown:#b3261e; --unknown-bg:#fbe6e3;
@@ -186,6 +186,52 @@ img{display:block;max-width:100%}
   .slide{width:13.333in;height:7.5in;aspect-ratio:auto;border-radius:0;border:0;break-after:page;page-break-after:always}
 }
 
+/* ---------- 9b. evidence slide: a screenshot or scan in a plain frame, text beside it ---------- */
+.slide.evidence{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:4cqw;padding:5.5cqw}
+.slide.evidence .copy{position:static;padding:0}
+.slide.evidence .t,.slide.evidence p{max-width:100%}
+.slide.evidence figure{margin:0}
+.slide.evidence img{width:100%;height:auto;max-height:36cqw;object-fit:contain;border:1px solid var(--hair);border-radius:4px;background:var(--ground)}
+.slide.evidence figcaption{font-size:1.35cqw;color:var(--soft);margin-top:1cqw}
+@media (max-width:640px){
+  .slide.evidence{grid-template-columns:1fr;gap:16px;padding:22px;min-height:0}
+  .slide.evidence .copy{min-height:0;padding:0}
+  .slide.evidence img{max-height:none}
+  .slide.evidence figcaption{font-size:13px}
+}
+
+/* ---------- 9c. plain register (bank and investor decks, visual-language §2c) ----------
+   Set data-register="plain" on <html>. Light ground in light AND dark mode for slides
+   without a photo; real photos keep the approved fade (slide.img) plus a small caption;
+   screenshots and scans use 9b; titles in ink, accent kept for figures. */
+:root[data-register="plain"],.register-plain{
+  --ground:#f6f5f2; --raised:#ffffff; --ink:#111316; --soft:#555b63; --hair:#e3e1db;
+  --known:#1f7a4d; --known-bg:#e4f3ea; --estimated:#2459a8; --estimated-bg:#e5eefa;
+  --assumed:#946000; --assumed-bg:#faefd9; --unknown:#b3261e; --unknown-bg:#fbe6e3;
+  color:var(--ink)}
+:root[data-register="plain"]{--accent:#0a5cff} /* the LIGHT-mode accent (theirs if set) */
+:root[data-register="plain"] .slide,.register-plain .slide{border-radius:4px}
+:root[data-register="plain"] .slide:not(.img),.register-plain .slide:not(.img){background:var(--raised);color:var(--ink)}
+:root[data-register="plain"] .slide:not(.img) .t,.register-plain .slide:not(.img) .t{font-size:3.6cqw;color:var(--ink)}
+:root[data-register="plain"] .slide:not(.img) .label,.register-plain .slide:not(.img) .label{color:var(--soft)}
+/* 9d. side photo: the photo keeps to the right 60%, its left edge fades into the grey;
+   text sits on the grey side and never on the clear part of the photo.
+   The photo layout for bank and investor decks (visual-language §2c). */
+.slide.img.side{background:rgb(var(--scrim))}
+.slide.img.side>img{left:auto;right:0;width:60%}
+.slide.img.side::before{background:linear-gradient(90deg,rgb(var(--scrim)) 0%,rgb(var(--scrim)) 40%,rgba(var(--scrim),.86) 46%,
+  rgba(var(--scrim),.5) 55%,rgba(var(--scrim),.18) 64%,rgba(var(--scrim),0) 72%)}
+.slide.img.side .t{max-width:44%}
+.slide.img.side p{max-width:40%}
+@media (max-width:640px){
+  .slide.img.side>img{width:100%;height:58%;top:0;bottom:auto}
+  .slide.img.side::before{background:linear-gradient(0deg,rgb(var(--scrim)) 0%,rgb(var(--scrim)) 42%,rgba(var(--scrim),.6) 50%,rgba(var(--scrim),.2) 58%,rgba(var(--scrim),0) 66%)}
+  .slide.img.side .t,.slide.img.side p{max-width:100%}
+}
+/* small caption on a photo slide: what it is, when */
+.slide.img .cap{position:absolute;right:2.2cqw;bottom:1.8cqw;z-index:2;font-size:1.1cqw;color:rgba(255,255,255,.78);max-width:40%;text-align:right}
+@media (max-width:640px){.slide.img .cap{position:relative;right:auto;bottom:auto;display:block;font-size:12px;text-align:left;max-width:none;margin-top:10px}}
+
 /* ---------- ask sheet ---------- */
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;transform:translateY(110%);transition:transform .25s ease;
   background:var(--raised);color:var(--ink);border-top:1px solid var(--hair);border-radius:18px 18px 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.14);
@@ -307,6 +353,18 @@ img{display:block;max-width:100%}
     <div class="label">Label</div><div class="t">The message of this slide.</div><p>One supporting line.</p></div></div>
   <div class="slide"><div class="copy">
     <div class="label" style="color:var(--accent)">Label</div><div class="big">00%</div><div class="t" style="font-size:3.2cqw">What that number means for this audience.</div></div></div>
+</section>
+
+<!-- ===== 9b + 9c ===== -->
+<div class="spec"><b>9b · Evidence slide, 9c · plain register.</b> For bank and investor decks: light ground even in dark mode for slides without a photo. A real photo the owner shared sits on the right side (9d: <code>.slide.img.side</code>), its edge fading into the grey where the text sits, with a small caption (what, when). Never full-width. Screenshots and scans sit in a plain frame (9b) so they stay readable. Here the plain look is shown on one block with <code>.register-plain</code>; a real deck sets <code>data-register="plain"</code> on &lt;html&gt;.</div>
+<section class="slides register-plain">
+  <div class="slide img side"><img src="IMG_7" alt="(what the photo shows)"><div class="copy">
+    <div class="label">Label</div><div class="t">The message, beside their real photo.</div><p>One supporting line.</p><span class="cap">What it is, when (e.g. "Our workshop, Dec 2026")</span></div></div>
+  <div class="slide evidence"><div class="copy">
+    <div class="label">Label</div><div class="t">The message, next to the real thing.</div><p>One supporting line with the figure that matters.</p></div>
+    <figure><img src="IMG_6" alt="(what the screenshot shows)"><figcaption>What it is, where, when (e.g. "Our price list, 2026")</figcaption></figure></div>
+  <div class="slide"><div class="copy">
+    <div class="label">Label</div><div class="big">00%</div><div class="t">What that number means for this audience.</div></div></div>
 </section>
 
 <div style="height:80px"></div>

@@ -31,6 +31,9 @@ edit? Generic, templated or invented output fails, however polished it looks.
   chapters, with the CSS, the text-on-image fade, label pills, gap notes and
   the ask sheet. Reuse its code. It is **not a page to copy**: its order and
   sample words mean nothing.
+- `references/plain-language.md`: how to take facts but not gloss from
+  AI-polished material, and the wording check every page passes. Read it in
+  step 1 and before hand-over.
 - `references/customer-interview-guide.md`: offer it when customer evidence
   is missing.
 - `scripts/extract_images.py`: pulls photos out of the user's decks, Word
@@ -136,6 +139,15 @@ invented number is worse than no page.
   it might work, and where the evidence is thin.
 - Notice the user's own vocabulary and frameworks (OKRs, a scorecard, their
   own model). The page should speak their language, not the method's.
+- **Take the facts, not the gloss.** Material made or polished with AI tools
+  is common and never something to comment on. Give every glossy claim
+  ("market-leading", "seamless", "trusted by industry leaders") exactly one
+  treatment from `references/plain-language.md` §1: **backed** by a figure
+  from the files, rewritten **plain**, or **asked** as a gap. Note each
+  treatment in the ledger: it feeds the "toned down" note at hand-over.
+- **Notice their real look:** the logo's colour, their own photos and
+  screenshots. That is the page's character (`visual-language.md` §2b), not
+  the template style of their deck.
 
 ### 2. Orientation and storyline: wait for the user's OK
 Read `references/method.md` first. Then send **one short message**, about
@@ -154,10 +166,35 @@ line; the detail belongs on the page. It contains:
   options with the status quo included.
 - **Only the questions that would change the page**, if any. Don't turn
   every unknown into a question; unknowns go on the page as gaps.
+- **Pictures, always asked here when no real photo was found.** If the
+  files hold no usable real photo, or only AI-generated or stock-looking
+  ones, this message must include one picture question, before anything is
+  built: name 1–3 real photos that would carry this page ("the workshop on
+  a normal day", "the lathes", "a rush order going out"; a phone photo is
+  ideal), and ask whether, until then, to use the deck's AI images with an
+  "Illustration" tag or no pictures at all. Never decide this silently and
+  never leave it to the hand-over message.
 
 Then stop and wait. This checkpoint is cheap, and it is where the user
 steers. Building a full page on a wrong reading wastes their time and
 context.
+
+**When the user sends photos, look at each one before building.** Their
+word decides whose they are, and no photo they sent is left out without
+asking:
+- **Plausibly theirs:** use it, with a caption that says only what it shows.
+- **In doubt** (it doesn't seem to fit the business, or looks like stock or
+  AI): send one short message before building. Say what each doubtful photo
+  seems to show, and ask: is it yours, is it a place where your customers
+  use your product, or should I leave it out? Then wait.
+- **The user says it's theirs:** use it. If it still looks AI-generated,
+  add the "Illustration" tag.
+- **Not theirs, but it shows their customers' world:** it may be used if the
+  user wants it, captioned as exactly that ("A pump room like those our
+  seals work in"), never as their own site.
+- **Neither:** leave it out and say so in the same exchange.
+
+The same applies to photos sent later for a presentation.
 
 ### 3. Build the "your world" page
 Read `references/visual-language.md`, `assets/shell.html` and
@@ -217,10 +254,17 @@ Read `references/visual-language.md`, `assets/shell.html` and
   3. **The typographic surface:** a strong headline on a flat ground.
   Never use stock images or an empty frame. Embed images as data so the
   page is self-contained. **AI-generated images in the user's files:** they
-  come last. Ask once before using them, and in the same question ask
-  whether they have a real screenshot instead. If the user still wants the
-  AI images, put a small "Illustration" tag on each such image itself, not
-  only in a footer.
+  come last. Ask once before using them, at the storyline checkpoint
+  (step 2), never after the page is built, and in the same question ask for
+  the real thing by name ("Your deck shows an illustration of the
+  production line. A phone photo of the real one would carry more weight.")
+  or a real screenshot. If the user still wants the AI images, put a small
+  "Illustration" tag on each such image itself, not only in a footer.
+- **Their own character, not one house look:** set the accent from their
+  logo or brand colour when the files show one (checked for contrast), and
+  use their own photos as they are, imperfect included. Never carry over a
+  deck's template gloss: gradients, glow, illustrations
+  (`visual-language.md` §2b).
 - **One voice:** write the page in the owner's voice ("we", "our"),
   consistently from "Why we exist" to the open questions. Never mix it with
   "the venture" or "the company".
@@ -277,7 +321,13 @@ Read `references/visual-language.md`, `assets/shell.html` and
 - The first open question and the choices' "test first" agree.
 - One voice and one number format throughout.
 - No "your files" or slide references in the prose.
+- Every headline and paragraph passes the wording check in
+  `references/plain-language.md` §2. No glossy claim from the sources
+  reaches the page untreated.
 - Then write one line to the user on why this structure fits their case.
+- If anything from their material was toned down, add the short "Toned
+  down from your material" note (`references/plain-language.md` §3), up to
+  five lines, ending with "Say if you want any of it back as it was."
 
 ### 4. Challenge: woven in, not bolted on
 The gaps and questions are the challenge layer. Challenge in proportion:
@@ -321,14 +371,40 @@ purpose is just the page printed.
      serve this audience's decision.
    - **The slide storyline:** 8–12 slides by default, where each title is
      the message.
+   - **Photos that would prove it:** files rarely hold the pictures that
+     work as evidence for this audience. Name 2–3 specific ones for this
+     case and this decision, e.g. "the premises as they are today", "the
+     machine the loan is for", "the order board on a normal Monday". Say a
+     plain phone photo is ideal and that they're optional. Never block on
+     them: without photos, build with what exists.
 
-   Wait for the user's OK or changes.
+   Wait for the user's OK or changes. Photos the user then shares sit on
+   one side of their slide with the fade (in the plain register) and carry
+   a small caption saying what
+   it is and when it was taken, if known. Screenshots and scans go in a
+   plain frame so they stay readable.
 3. **Build one HTML deck** in the same visual language, using the kit's
-   slide frames and the approved fade. Don't override the kit's phone sizes:
+   slide frames. **Pick the register from the audience**
+   (`visual-language.md` §2c):
+   - **Bank and investors: the plain register.** A careful reader trusts a
+     page that looks like a working document more than one that looks like
+     sales material. Light ground for figures and tables, real photos on
+     one side of the slide fading into the grey where the text sits (never
+     full-width), with a short caption, never AI images, and the "what
+     we still need to prove" slide given full weight. Set `data-register="plain"` on the deck.
+   - **Team and partners: the standard register,** with the approved fade.
+
+   The user can ask for the other register; say in one line which one you
+   chose and why. Don't override the kit's phone sizes:
    on an iPhone a slide title must stay larger than its body text, and
    tables must fit the screen width. The deck reuses the page's picture
-   and adds nothing the page doesn't support. Claims keep their labels,
-   and remaining gaps are shown honestly. Apply the audience's emphasis,
+   and adds nothing the page doesn't support, apart from photos the user
+   shared for this presentation. Claims keep their labels,
+   and remaining gaps are shown honestly. **Slide titles follow the
+   headline rule of step 3:** a title resting on an *assumed* or *unknown*
+   claim reads as a view or a question ("Can the line keep our 48–72-hour
+   delivery as volume grows?"), never as a fact, and figures keep their full
+   range from the ledger. Apply the audience's emphasis,
    never a different set of facts.
 4. **Deliver a PDF.** Give the deck a "Download PDF" button (one slide per
    landscape page). Also try to produce a PDF file in code, so the user

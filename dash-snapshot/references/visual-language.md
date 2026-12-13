@@ -28,6 +28,12 @@ They are qualities, never layouts to copy, and combine differently per
 case. Premium means clarity, craftsmanship and
 visual intelligence. Simple is not an excuse for a text-heavy page.
 
+**Premium is not gloss.** Gradients, glow, spotless illustrations and big
+unsupported claims read as AI-made or as sales material, and a careful
+reader then looks harder for what is left out. Real and specific beats
+polished and generic. For bank and investor presentations, use the plain
+register (§2c).
+
 ## 2. Imagery
 **Integrated imagery is the default for significant surfaces** (the
 opening, and the start of each major conclusion). Text placed *beside* an
@@ -87,6 +93,9 @@ Three forms, chosen by meaning:
 6. **AI-generated images in the user's files:** they come last. Ask once
    before using them, and offer a real screenshot as the alternative. If
    used, each carries a small "Illustration" tag on the image itself.
+7. **Photos the user sends in the chat:** never drop one without asking. If
+   it may not show their business, ask before building (SKILL.md step 2).
+   A photo of their customers' world is fine when its caption says so.
 
 ## 2a. The page frame
 - **Scroll with a storyline sidebar** (`assets/shell.html`). On Mac and
@@ -102,6 +111,51 @@ Three forms, chosen by meaning:
   "Present or save" button sits at the foot of the sidebar ("Share" in the
   iPhone bar). It offers "Make a presentation…" (which starts the guided
   presentation via the chat) and "Save this page as PDF".
+
+## 2b. Their own character
+Every page uses the same rules, but it should look like *their* business,
+not like one house style.
+- **Accent from their brand.** When the files show a logo or a clear brand
+  colour, use it as `--accent` (light mode), with a lighter variant for
+  dark mode. Check it: at least 3:1 against the ground for labels and
+  lines, and 4.5:1 wherever it colours body-size text; darken or lighten
+  it until it passes. It must not clash with the four label colours (a
+  brand red, for example, moves away from the *unknown* red). No brand
+  colour in the files: keep the default.
+- **Their photos as they are.** Uneven light, a cluttered workshop, a
+  phone snapshot: that is what makes it theirs. Crop and downscale; never
+  filter, retouch or tint.
+- **Never inherit template gloss.** A deck's gradients, glow effects,
+  illustrations and stock icons are its template, not their character.
+  Take the colour and the real pictures; leave the rest.
+
+## 2c. The plain register (bank and investor presentations)
+A bank or an investor reads the deck to find what could go wrong. A deck
+that looks like a working document earns more trust than one that looks
+like a brochure. The plain register keeps every rule above and changes
+only the surface:
+- **Light ground** on every slide without a photo, in light and dark mode
+  (it will often be printed or forwarded).
+- **Real photos sit on one side with the fade** (owner's choice, 9 Dec
+  2026): the photo takes the right part of the slide (about 60%), its edge
+  fades into the grey, and the text sits on the grey side. The text may
+  touch the faded edge, never the clear part of the photo, and the photo
+  never fills the whole slide (`.slide.img.side` in the kit). On a phone
+  the photo sits on top and fades into the text below. Add a small caption
+  on the photo: what it is, when if known.
+  Only real photos; never AI images in these decks.
+- **Screenshots and scans** (a price list, an order screen) sit in a plain
+  frame beside the text instead, because they must stay whole to be read
+  (`.slide.evidence` in the kit).
+- **No typographic hero surfaces.** Titles on light slides are slightly
+  smaller and set in the ink colour; the accent is kept for figures and
+  lines.
+- **Figures and gaps carry the weight:** tables and the "what we still
+  need to prove" slide get full slides, not footnotes.
+- Labels, gap notes and the evidence layer are unchanged.
+
+Set it with `data-register="plain"` on the deck's `<html>` element. Team
+and partner decks keep the standard register unless the user asks.
 
 ## 3. Type, colour, space [tune]
 - **Type:** the system sans (SF Pro on iPhone and Mac; Inter where
@@ -175,10 +229,15 @@ Diagrams follow these rules:
 - On a phone, slide titles smaller than the body text.
 - Mixed voice ("our volume" next to "the venture").
 - One endless scroll with no way to see the page's logic.
+- A deck's template gloss carried over (gradients, glow, illustrations).
+- Glossy claims from the sources stated as fact ("market-leading") without
+  a figure behind them.
+- Wording that fails the check in `plain-language.md` §2.
+- A bank or investor deck in the standard register without a reason.
 
 ## 7. Still to define with the owner
 - Exact type sizes and weights.
-- The accent colour.
+- The default accent colour (used when the files show no brand colour).
 - How the overlay tint relates to the accent.
 - Image treatment (crop, consistency, minimum quality).
 - Motion.
