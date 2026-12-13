@@ -15,7 +15,7 @@ team), with a PDF.
 
 **See a finished example first (no install needed):**
 https://alexhaede.github.io/dash-snapshot-skill/demo/lindqvar-v0.8.html
-(Lindqvar is a made-up company, and its images are AI generated.)
+(Lindqvar is a made-up company, and the two photos are from Unsplash.)
 
 This is a **proof of concept**, and I'm looking for a few founders and
 owner-led businesses to try it and tell me honestly what works and what
